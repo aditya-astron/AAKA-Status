@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAKA Space Aditya | SsET Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        :root {
+            --primary: #ffffff;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .header-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .star-bg {
+            background-image: 
+                radial-gradient(circle at 25% 30%, rgba(255,255,255,0.15) 1px, transparent 0),
+                radial-gradient(circle at 75% 60%, rgba(255,255,255,0.12) 1px, transparent 0),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.1) 1px, transparent 0);
+            background-size: 80px 80px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white star-bg min-h-screen">
+    <div class="max-w-7xl mx-auto p-8">
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-12 border-b border-white/10 pb-8">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-zinc-950 font-bold text-2xl">🚀</div>
+                <div>
+                    <h1 class="header-font text-4xl font-semibold tracking-tighter">AAKA SPACE ADITYA</h1>
+                    <p class="text-zinc-400 text-sm">SsET Weekly Deliverables • July 2026</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <div class="text-sm text-zinc-400">Week Progress</div>
+                    <div id="overall-progress" class="text-5xl font-semibold header-font text-emerald-400">68%</div>
+                </div>
+                
+                <div class="h-12 w-px bg-white/20"></div>
+                
+                <div>
+                    <button onclick="refreshDashboard()" 
+                            class="flex items-center gap-2 px-6 py-3 glass rounded-2xl hover:bg-white/10 transition-all text-sm font-medium">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Live Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <div class="glass rounded-3xl p-8 mb-12 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-semibold mb-2">Weekly Targets Overview</h2>
+                <p class="text-zinc-400 max-w-md">Monday targets delivered. 9/11 SsETs in active progress. Focus: Finalize pending vendor discussions and documentation updates.</p>
+            </div>
+            <div class="text-right">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-5 py-2 rounded-2xl text-sm font-medium">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    ON TRACK
+                </div>
+                <div class="text-xs text-zinc-500 mt-4">Last updated: Just now</div>
+            </div>
+        </div>
+
+        <!-- SsET Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="sset-grid">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <footer class="text-center py-8 text-zinc-500 text-xs border-t border-white/10 mt-20">
+        <p>AAKA Space Aditya • Internal Deliverables Dashboard • Git-hosted PDFs</p>
+    </footer>
+
+    <script>
+        // Data - update links as you push to git
+        const ssets = [
+            {
+                id: "SsET01",
+                title: "IVA Training Space Suit",
+                subtitle: "(4 IVA + 4 EVA)",
+                status: "Suit vendor finalisation pending. Materials decided. Drawings & positioning pending.",
+                progress: 65,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET01.pdf" // Update with actual raw git link
+            },
+            {
+                id: "SsET02",
+                title: "Upper Torso Compression System",
+                subtitle: "",
+                status: "Simulation & calculation pending. Servo work documented with references.",
+                progress: 75,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET02.pdf"
+            },
+            {
+                id: "SsET03",
+                title: "Low-Fidelity Vibro-Acoustic System",
+                subtitle: "",
+                status: "Simulation done. Needs doc refinements.",
+                progress: 80,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET03.pdf"
+            },
+            {
+                id: "SsET04A",
+                title: "AR/VR Joystick Docking Simulation Set",
+                subtitle: "(GM)",
+                status: "Entire scope + vendor discussion pending.",
+                progress: 20,
+                color: "amber",
+                pdfLink: "https://your-git-repo/raw/main/SsET04A.pdf"
+            },
+            {
+                id: "SsET05",
+                title: "Airlock",
+                subtitle: "",
+                status: "Doc done with flows. Sequence confirmation & images pending.",
+                progress: 70,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET05.pdf"
+            },
+            {
+                id: "SsET06",
+                title: "Microgravity Mobility Simulation System",
+                subtitle: "",
+                status: "Switch to pneumatic pending. Winch/pantograph doc complete.",
+                progress: 60,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET06.pdf"
+            },
+            {
+                id: "SsET07",
+                title: "Laptop + Joystick Based Platform Docking System",
+                subtitle: "",
+                status: "CAD & calculations done. Doc updates needed.",
+                progress: 75,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET07.pdf"
+            },
+            {
+                id: "SET08",
+                title: "Bharat Arm",
+                subtitle: "",
+                status: "Doc done. Vendor contacted. Working sequence finalisation pending.",
+                progress: 85,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SET08.pdf"
+            },
+            {
+                id: "SsET09",
+                title: "Non-Precision PABF + Bharat Arm - mini",
+                subtitle: "(scaled Arm)",
+                status: "Mini robot working. PABF doc + calculations pending.",
+                progress: 55,
+                color: "amber",
+                pdfLink: "https://your-git-repo/raw/main/SsET09.pdf"
+            },
+            {
+                id: "SsET14",
+                title: "Solar Array",
+                subtitle: "",
+                status: "Doc done with tech. Design pending.",
+                progress: 70,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET14.pdf"
+            },
+            {
+                id: "SsET17",
+                title: "Docking Adaptors",
+                subtitle: "",
+                status: "Status doc complete. Locking mechanism to be finalised.",
+                progress: 65,
+                color: "emerald",
+                pdfLink: "https://your-git-repo/raw/main/SsET17.pdf"
+            }
+        ];
+
+        function createCard(sset) {
+            return `
+                <div class="glass rounded-3xl p-6 hover:scale-[1.02] transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="font-mono text-xs tracking-[2px] text-zinc-400">${sset.id}</div>
+                            <h3 class="text-xl font-semibold header-font mt-1 leading-tight">${sset.title}</h3>
+                            ${sset.subtitle ? `<p class="text-zinc-400 text-sm">${sset.subtitle}</p>` : ''}
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-semibold header-font text-white/90">${sset.progress}<span class="text-base align-super">%</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="h-1.5 bg-white/10 rounded-full mb-6 overflow-hidden">
+                        <div class="progress-bar h-full bg-gradient-to-r from-white to-zinc-300 rounded-full" 
+                             style="width: ${sset.progress}%"></div>
+                    </div>
+                    
+                    <p class="text-sm text-zinc-400 line-clamp-3 mb-8 min-h-[4.5rem]">
+                        ${sset.status}
+                    </p>
+                    
+                    <div class="flex gap-3">
+                        <a href="${sset.pdfLink}" target="_blank"
+                           class="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/20 py-3.5 rounded-2xl text-sm font-medium transition-all">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>View PDF</span>
+                        </a>
+                        
+                        <button onclick="downloadPDF('${sset.id}', '${sset.pdfLink}')" 
+                                class="flex-1 flex items-center justify-center gap-2 bg-white text-zinc-950 hover:bg-white/90 py-3.5 rounded-2xl text-sm font-semibold transition-all">
+                            <i class="fa-solid fa-download"></i>
+                            <span>DOWNLOAD</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDashboard() {
+            const grid = document.getElementById('sset-grid');
+            grid.innerHTML = ssets.map(sset => createCard(sset)).join('');
+            
+            // Calculate overall (simple average)
+            const avg = Math.round(ssets.reduce((acc, s) => acc + s.progress, 0) / ssets.length);
+            document.getElementById('overall-progress').textContent = avg + '%';
+        }
+
+        function downloadPDF(id, link) {
+            if (link.includes('your-git-repo')) {
+                alert(`Downloading ${id}.pdf...\n\nReplace placeholder links with your actual Git raw URLs (e.g. https://raw.githubusercontent.com/.../main/${id}.pdf)`);
+            } else {
+                window.open(link, '_blank');
+            }
+        }
+
+        function refreshDashboard() {
+            const btns = document.querySelectorAll('button');
+            btns.forEach(btn => btn.style.opacity = '0.6');
+            setTimeout(() => {
+                renderDashboard();
+                btns.forEach(btn => btn.style.opacity = '1');
+                const notif = document.createElement('div');
+                notif.className = 'fixed bottom-6 right-6 glass px-6 py-3 rounded-2xl text-sm flex items-center gap-3';
+                notif.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Dashboard updated live`;
+                document.body.appendChild(notif);
+                setTimeout(() => notif.remove(), 2500);
+            }, 420);
+        }
+
+        // Initialize
+        window.onload = renderDashboard;
+    </script>
+</body>
+</html>
